@@ -1,0 +1,33 @@
+# ===== 密钥/凭据(绝不提交) =====
+.env
+.env.*
+!.env.example
+.proj2.env
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 生成产物 / 本地数据 =====
+output/
+# 如需在仓库里保留一份演示产物,可先 `git add -f output/triage.md`
+requirements.lock.txt

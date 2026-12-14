@@ -1,0 +1,8 @@
+# 本地安全知识库:每行一条 {id,title,text,tags}。用于 Agent 的本地知识检索。
+{"id": "kb-ssh-bruteforce", "title": "SSH 暴力破解", "text": "SSH 暴力破解指攻击者用大量用户名/密码组合反复尝试登录 sshd。特征:同一来源 IP 在短时间窗口内出现大量认证失败,常伴随 invalid user(尝试不存在的用户名)。判定需结合窗口内失败次数与是否出现成功登录。", "tags": ["ssh", "bruteforce", "authentication"]}
+{"id": "kb-invalid-user", "title": "invalid user 的含义", "text": "auth.log 中的 Invalid user 表示使用了系统中不存在的用户名,通常与 Failed password 属于同一次连接,是枚举用户名/口令的迹象,不应与失败次数重复计数。", "tags": ["ssh", "invalid_user", "log"]}
+{"id": "kb-success-after-failure", "title": "失败后出现成功登录", "text": "若在多次认证失败之后,同一来源 IP 出现成功登录,不能直接断言已被攻破:也可能是合法用户。应作为高危线索提示人工核实,并结合账号、时间与来源综合判断。", "tags": ["ssh", "bruteforce", "incident"]}
+{"id": "kb-sshd-hardening", "title": "sshd 加固建议", "text": "降低 MaxAuthTries、禁用密码登录改用密钥(PasswordAuthentication no)、禁止 root 直接登录(PermitRootLogin no)、限制可登录用户组、启用 fail2ban 自动封禁多次失败的来源。", "tags": ["ssh", "hardening", "sshd"]}
+{"id": "kb-fail2ban", "title": "fail2ban 防护", "text": "fail2ban 通过监控日志(sshd 等)对多次认证失败的来源 IP 自动加入封禁列表。需配置 jail,如 maxretry/findtime/bantime;封禁属于系统处置,应在授权范围内由人工确认后执行。", "tags": ["fail2ban", "defense", "ssh"]}
+{"id": "kb-mitre-t1110", "title": "MITRE ATT&CK T1110 Brute Force", "text": "T1110 描述攻击者通过大量尝试猜测凭据。子技术包括 T1110.001 密码猜测、T1110.003 密码喷洒、T1110.004 凭据填充。缓解:强口令策略、多因素认证、账户锁定与来源限制。", "tags": ["mitre", "t1110", "bruteforce"]}
+{"id": "kb-rfc1918", "title": "内网地址(RFC1918)", "text": "10.0.0.0/8、172.16.0.0/12、192.168.0.0/16 为私有地址。来自内网的失败登录可能源于配置错误、资产扫描或内网横向移动,研判时应结合内网资产清单,不能直接当作外部攻击。", "tags": ["network", "rfc1918", "intel"]}

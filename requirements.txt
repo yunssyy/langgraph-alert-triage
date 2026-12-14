@@ -1,0 +1,6 @@
+# 项目二依赖(版本固定,与已验证环境 VM 一致;2026-12-10)
+langgraph==1.3.0
+langchain-core==1.9.2
+langchain-openai==1.8.8
+python-dotenv==1.2.4
+PyYAML==6.0.4

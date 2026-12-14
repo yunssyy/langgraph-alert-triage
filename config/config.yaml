@@ -1,0 +1,33 @@
+# 项目二配置(路径相对项目根;VM 内 .venv 在家目录,与本文件无关)
+#
+# base_url / api_key 从 .env 读取(不写在这里);此处只放模型与运行参数。
+
+model:
+  name: ""            # 留空则用 .env 的 MODEL_NAME
+  temperature: 0
+
+paths:
+  # 默认读取项目一产出的 alert.json;可被命令行 --input 覆盖。
+  # VM 内项目一产物通常在 /mnt/hgfs/proj1/output/alert.json
+  input_alert: ""
+  output_dir: "output"
+
+agent:
+  max_steps: 6              # planner 循环上限(主循环控制)
+  recursion_limit: 25       # LangGraph 递归上限(辅助,不作唯一控制)
+  per_turn_tool_limit: 3    # 单轮工具调用数量上限
+  total_tool_limit: 10      # 全程工具调用次数上限
+  tool_timeout_seconds: 15  # 单个工具超时
+
+# Agent 可自主选择的调查工具白名单(解析/报告为固定节点,不在此列)
+tools:
+  allowlist:
+    - check_ip_reputation
+    - search_security_knowledge
+    - analyze_login_pattern
+
+# 规则降级用的升降级阈值(阶段 5 细化)
+risk:
+  keep_upstream_by_default: true   # 默认保留上游等级
+  upgrade_rules:
+    success_after_failure: high    # 失败后出现成功登录 → 升为 high(仅线索)

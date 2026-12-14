@@ -1,0 +1,1 @@
+{ "schema_version": "1.1", "alerts": [ { "type": "ssh_bruteforce",   <-- 故意非法 JSON,用于 invalid_json 测试

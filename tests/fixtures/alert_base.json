@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "alert_id": "e7dc308a-cf8b-4152-a212-2d52350f26c2",
+  "generated_at": "2026-12-09T23:31:16+08:00",
+  "source": {
+    "system": "linux-security-inspection",
+    "host": "yun-VMware-Virtual-Platform"
+  },
+  "host": {
+    "hostname": "yun-VMware-Virtual-Platform",
+    "os": "Ubuntu 24.04.4 LTS",
+    "kernel": "7.0.0-44-generic",
+    "ipv4": ["192.168.31.128/24"]
+  },
+  "assessment_status": "complete",
+  "overall_risk": "medium",
+  "overall_risk_scope": "仅基于检测类告警(当前:ssh_bruteforce)",
+  "counts": {"total": 1, "critical": 0, "high": 0, "medium": 1, "low": 0, "unknown": 0},
+  "alerts": [
+    {
+      "id": "ssh_bruteforce:192.168.31.128",
+      "fingerprint": "22d95307840a",
+      "type": "ssh_bruteforce",
+      "category": "authentication",
+      "severity": "medium",
+      "title": "SSH 暴力破解嫌疑(来源 192.168.31.128)",
+      "detected_at": "2026-12-09T23:31:16+08:00",
+      "source_ip": "192.168.31.128",
+      "reasons": [
+        "窗口 300 秒内同一来源 192.168.31.128 失败 8 次(累计失败 16 次)",
+        "达到 medium 阈值(窗口内最大失败 8 次 ≥ 5)"
+      ],
+      "evidence": {
+        "total_failures": 16,
+        "max_failures_in_window": 8,
+        "window_seconds": 300,
+        "first_failure": "2026-12-09T22:45:03+08:00",
+        "last_failure": "2026-12-09T23:09:38+08:00",
+        "distinct_users": ["baduser"],
+        "invalid_user_count": 16,
+        "successful_logins": 0,
+        "successful_logins_after_failure": []
+      },
+      "indicators": {"failed_in_window": 8, "invalid_user": 16, "success_after_failure": false},
+      "recommended_actions": [
+        "人工核对来源 IP 是否可信",
+        "考虑部署 fail2ban",
+        "加固 sshd"
+      ]
+    }
+  ],
+  "context": {
+    "baseline": {"lynis_hardening_index": 59, "lynis_warnings": 2, "lynis_suggestions": 49},
+    "exposure": {"open_ports": [{"port": 22, "protocol": "tcp", "service": "ssh", "product": "OpenSSH", "version": "9.6p1"}]},
+    "host_state": {"user_count": 50, "listening_count": 12, "process_count": 321}
+  },
+  "warnings": []
+}

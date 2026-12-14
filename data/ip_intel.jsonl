@@ -1,0 +1,6 @@
+# 本地"模拟"IP 情报库:每行一条。全部为 source=simulated,不得当作真实威胁情报。
+# 保留示例地址段:192.0.2.0/24(TEST-NET-1)、198.51.100.0/24(TEST-NET-2)、203.0.113.0/24(TEST-NET-3)。
+{"ip": "192.168.31.128", "category": "internal", "threat": "low", "tags": ["rfc1918", "lan"], "source": "simulated", "note": "内网私网地址(本机)"}
+{"ip": "203.0.113.7", "category": "known_scanner", "threat": "medium", "tags": ["scanner", "ssh"], "source": "simulated", "reserved_example": true, "note": "文档保留示例地址(TEST-NET-3),非真实情报"}
+{"ip": "198.51.100.23", "category": "bruteforce", "threat": "high", "tags": ["bruteforce", "ssh"], "source": "simulated", "reserved_example": true, "note": "文档保留示例地址(TEST-NET-2),非真实情报"}
+{"ip": "192.0.2.55", "category": "blocklist", "threat": "high", "tags": ["blocklist", "c2"], "source": "simulated", "reserved_example": true, "note": "文档保留示例地址(TEST-NET-1),非真实情报"}
